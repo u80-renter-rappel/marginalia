@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Marginalia · 页边拾遗 — Shiori">
+  <defs>
+    <linearGradient id="paperBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#171B24" />
+      <stop offset="100%" stop-color="#222733" />
+    </linearGradient>
+    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E4B86B" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#E4B86B" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#paperBg)" />
+
+  <!-- Subtle Zhu-si-lan ruled manuscript lines -->
+  <g stroke="#D8A85A" stroke-opacity="0.14" stroke-width="1">
+    <rect x="36" y="32" width="1128" height="356" fill="none" stroke-opacity="0.35" stroke-width="1.5" />
+    <rect x="44" y="40" width="1112" height="340" fill="none" stroke-opacity="0.2" />
+    <line x1="160" y1="40" x2="160" y2="380" />
+    <line x1="280" y1="40" x2="280" y2="380" />
+    <line x1="920" y1="40" x2="920" y2="380" />
+    <line x1="1040" y1="40" x2="1040" y2="380" />
+  </g>
+
+  <circle cx="240" cy="210" r="170" fill="url(#lanternGlow)" />
+
+  <!-- Stylized open book & ginkgo bookmark emblem -->
+  <g transform="translate(155, 130)" fill="none" stroke="#E5C88E" stroke-width="2">
+    <path d="M12 115 Q52 98 85 112 L85 155 Q50 140 12 156 Z" fill="#F3EBDC" fill-opacity="0.08" />
+    <path d="M158 115 Q118 98 85 112 L85 155 Q120 140 158 156 Z" fill="#F3EBDC" fill-opacity="0.08" />
+    <path d="M85 112 C85 82 85 60 85 45" stroke="#D8A85A" stroke-width="2.2" />
+    <path d="M85 52 C55 32 45 8 72 8 C80 8 83 18 85 24 C87 18 90 8 98 8 C125 8 115 32 85 52 Z" fill="#D8A85A" fill-opacity="0.82" stroke="#F4DFB6" stroke-width="1.5" />
+  </g>
+
+  <!-- Vermilion Seal -->
+  <g transform="translate(1058, 286)">
+    <rect width="58" height="58" rx="6" fill="#B93B2C" />
+    <rect x="4" y="4" width="50" height="50" rx="3" fill="none" stroke="#FAF4E8" stroke-opacity="0.38" stroke-width="1" />
+    <text x="29" y="38" text-anchor="middle" font-family="Songti SC, Noto Serif SC, Georgia, serif" font-size="30" font-weight="600" fill="#FAF4E8">栞</text>
+  </g>
+
+  <!-- Title Typography -->
+  <text x="380" y="168" font-family="Songti SC, Noto Serif SC, Georgia, serif" font-size="52" font-weight="600" fill="#F5EFE2" letter-spacing="4">页边拾遗 · Marginalia</text>
+  <text x="382" y="218" font-family="Georgia, serif" font-size="22" fill="#D8A85A">An Interactive Digital Humanities Anthology, Lexicon &amp; Letterpress Studio</text>
+  <text x="382" y="270" font-family="Songti SC, Noto Serif SC, Georgia, serif" font-size="18" fill="#B7B0A2">“所谓文明，就是有人走过之后，替后来者留下一盏不刺眼的灯。”</text>
+  <text x="382" y="314" font-family="SF Mono, Menlo, monospace" font-size="14" fill="#8D8679">FOLIO &amp; LANTERN PRESS · SHIORI (栞) · 2026-11-29</text>
+</svg>

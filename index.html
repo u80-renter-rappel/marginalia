@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>页边拾遗 · Marginalia — Shiori (栞)</title>
+  <meta name="description" content="An interactive digital humanities anthology, cabinet of untranslatable feelings, and letterpress stationery studio by Shiori (栞)." />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body data-theme="paper" data-lang="both">
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="seal-badge" aria-hidden="true">栞</span>
+        <div>
+          <h1 class="brand-title">页边拾遗 <span class="en-sub">Marginalia</span></h1>
+          <p class="brand-tagline" data-zh="在字里行间拾捡人类的温度 · 纸灯书局" data-en="Collecting quiet human traces between pages · Folio &amp; Lantern Press">在字里行间拾捡人类的温度 · 纸灯书局</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="pill-group" role="group" aria-label="Language mode">
+          <button type="button" class="pill-btn is-active" data-lang-btn="both">双语</button>
+          <button type="button" class="pill-btn" data-lang-btn="zh">中文</button>
+          <button type="button" class="pill-btn" data-lang-btn="en">EN</button>
+        </div>
+        <button type="button" id="themeToggle" class="icon-btn" title="切换纸页昼夜模式 / Toggle Day & Candlelight Theme">
+          <span class="lamp-dot"></span>
+          <span id="themeLabel">灯下夜读</span>
+        </button>
+        <button type="button" id="rainToggle" class="icon-btn" aria-pressed="false" title="开启书房夜雨声景 / Toggle Reading Room Rain">
+          <span>☔</span>
+          <span id="rainLabel">夜雨静听</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="ribbon-nav" aria-label="Rooms">
+      <button type="button" class="nav-tab is-active" data-room="anthology">
+        <span class="tab-zh">卷帙 · 阅览室</span>
+        <span class="tab-en">Anthology</span>
+      </button>
+      <button type="button" class="nav-tab" data-room="lexicon">
+        <span class="tab-zh">词柜 · 未译之词</span>
+        <span class="tab-en">Untranslatable Lexicon</span>
+      </button>
+      <button type="button" class="nav-tab" data-room="studio">
+        <span class="tab-zh">素笺工坊 · 钤印</span>
+        <span class="tab-en">Letterpress Studio</span>
+      </button>
+      <button type="button" class="nav-tab" data-room="colophon">
+        <span class="tab-zh">声景与跋</span>
+        <span class="tab-en">Sound &amp; Colophon</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <!-- ROOM 1: ANTHOLOGY & PAGE 247 PALIMPSEST -->
+    <section id="room-anthology" class="room is-active">
+      <div class="anthology-layout">
+        <aside class="chapter-toc" aria-label="Chapters">
+          <p class="toc-heading">目录 · Table of Contents</p>
+          <div id="chapterList" class="chapter-list"></div>
+          <div class="toc-note">
+            <span class="zh-only">每篇文章均附历史出处或声音采样。第 247 页可叠加切换跨越四十年的读痕。</span>
+            <span class="en-only">Each essay includes historical sources or live Web Audio triggers. Toggle decade layers on Page 247.</span>
+          </div>
+        </aside>
+
+        <article id="chapterReader" class="chapter-reader">
+          <!-- Populated dynamically by src/app.mjs -->
+        </article>
+      </div>
+    </section>
+
+    <!-- ROOM 2: CABINET OF UNTRANSLATABLE FEELINGS -->
+    <section id="room-lexicon" class="room">
+      <div class="room-intro">
+        <h2>词柜 · Cabinet of Untranslatable Feelings</h2>
+        <p class="zh-text">十八个散落在不同语言里的细微人类情绪——那些需要整段解释、却在母语里只占一两个音节的瞬间。</p>
+        <p class="en-text">Eighteen feelings scattered across world languages—moments that take a paragraph to explain, yet live inside a single native word.</p>
+      </div>
+
+      <div class="lexicon-toolbar">
+        <div id="lexiconCategories" class="pill-group"></div>
+        <input type="search" id="lexiconSearch" class="search-input" placeholder="检索词条 / Search word, language, meaning..." aria-label="Search lexicon" />
+      </div>
+
+      <div id="lexiconGrid" class="lexicon-grid"></div>
+    </section>
+
+    <!-- ROOM 3: LETTERPRESS & SEAL STUDIO -->
+    <section id="room-studio" class="room">
+      <div class="room-intro">
+        <h2>素笺工坊 · Letterpress &amp; Seal Studio</h2>
+        <p class="zh-text">铺开一张宣纸或棉浆信笺，写下不想被催促的话。你可以切换竖排朱丝栏与横排书页，亲手钤印并生成可分享的永久链接或明信片 PNG。</p>
+        <p class="en-text">Lay out a sheet of Xuan or cotton paper for words that refuse to hurry. Switch between vertical ruled columns and horizontal pages, stamp your vermilion seal, and export a PNG postcard or #note= permalink.</p>
+      </div>
+
+      <div class="studio-layout">
+        <form id="studioForm" class="studio-controls">
+          <div class="control-row">
+            <label>
+              <span>纸笺 · Paper</span>
+              <select id="paperSelect">
+                <option value="xuan">宣纸素笺 · Warm Xuan</option>
+                <option value="cotton">棉浆旧纸 · Aged Cotton</option>
+                <option value="indigo">绀青夜笺 · Indigo Night</option>
+              </select>
+            </label>
+            <label>
+              <span>版式 · Layout</span>
+              <select id="layoutSelect">
+                <option value="vertical">竖排朱丝栏 · Vertical Ruled</option>
+                <option value="horizontal">横排书页 · Horizontal Page</option>
+              </select>
+            </label>
+            <label>
+              <span>墨色 · Ink</span>
+              <select id="inkSelect">
+                <option value="pine">松烟墨 · Pine Soot</option>
+                <option value="walnut">胡桃墨 · Walnut Sepia</option>
+                <option value="prussian">普鲁士蓝 · Prussian Blue</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="control-row">
+            <label>
+              <span>标题 · Title</span>
+              <input type="text" id="noteTitle" maxlength="16" value="见字如面" />
+            </label>
+            <label>
+              <span>称谓 · Salutation</span>
+              <input type="text" id="noteRecipient" maxlength="20" placeholder="如：远方的朋友" value="给路过第 247 页的你" />
+            </label>
+          </div>
+
+          <label class="full-width">
+            <span>正文 · Letter / Margin Note</span>
+            <textarea id="noteBody" rows="4" maxlength="180">今天不必赶路，把书页停在第 247 页就好。愿你今夜也读到一句让人心安的字。</textarea>
+          </label>
+
+          <div class="control-row">
+            <label>
+              <span>落款 · Signature</span>
+              <input type="text" id="noteSignature" maxlength="20" value="栞 · Shiori" />
+            </label>
+            <label>
+              <span>日期 · Date</span>
+              <input type="text" id="noteDate" maxlength="16" value="2026.11.29" />
+            </label>
+            <label>
+              <span>朱文印（1–4字）· Seal</span>
+              <input type="text" id="noteSeal" maxlength="4" value="栞" />
+            </label>
+          </div>
+
+          <div class="studio-actions">
+            <button type="button" id="drawBookmarkBtn" class="action-btn">拾一枚书签 · Draw Prompt</button>
+            <button type="button" id="stampSealBtn" class="action-btn accent">钤印并听音 · Stamp Seal</button>
+            <button type="button" id="copyPermalinkBtn" class="action-btn">复制信笺链接 · Copy Link</button>
+            <button type="button" id="downloadPngBtn" class="action-btn">导出 PNG 素笺 · Export PNG</button>
+          </div>
+          <p id="studioStatus" class="studio-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="studio-preview-wrap">
+          <canvas id="stationeryCanvas" width="1520" height="1040" aria-label="Letterpress stationery preview"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 4: SOUNDSCAPE & COLOPHON -->
+    <section id="room-colophon" class="room">
+      <div class="colophon-grid">
+        <div class="card-panel">
+          <h2>书房声景台 · Reading Room Soundscape</h2>
+          <p class="zh-text">所有声音均由浏览器原生 Web Audio API 实时合成，无任何外部音频文件或网络依赖。</p>
+          <p class="en-text">Synthesized live in-browser via native Web Audio API—zero external audio files, zero trackers.</p>
+
+          <div class="sound-mixer">
+            <button type="button" id="colophonRainBtn" class="action-btn">☔ 开关夜雨檐声 · Toggle Rain</button>
+            <button type="button" id="colophonPenBtn" class="action-btn">✒️ 钢笔划过纸页 · Pen &amp; Paper</button>
+            <button type="button" id="colophonChimeBtn" class="action-btn">🎐 簧风琴微光 · Reed Chime</button>
+          </div>
+
+          <label class="volume-control">
+            <span>声景音量 · Master Volume</span>
+            <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="0.45" />
+          </label>
+        </div>
+
+        <div class="card-panel">
+          <h2>版本跋语 · Colophon</h2>
+          <p class="zh-text">
+            <strong>Marginalia · 页边拾遗</strong> 由 <strong>Shiori（栞）</strong> 构思并手工编排于 2026 年 11 月 29 日的一个假日深夜。<br />
+            零外部构建依赖，纯原生 ES Modules + HTML5 Canvas + Web Audio API。<br />
+            “所谓人文，不过是有人走过之后，替后来者留下一盏不刺眼的灯。”
+          </p>
+          <p class="en-text">
+            <strong>Marginalia</strong> was conceived and hand-set by <strong>Shiori (栞)</strong> during a quiet humanities holiday on November 29, 2026.<br />
+            Zero runtime dependencies—pure ES Modules, HTML5 Canvas letterpress rendering, and native Web Audio synthesis.
+          </p>
+          <div class="colophon-meta">
+            <span>Folio &amp; Lantern Press · 纸灯书局</span>
+            <span>Edition 1.0 · Page 247</span>
+            <a href="https://github.com/u80-renter-rappel/marginalia" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="lexiconDialog" class="lexicon-dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-header">
+        <span id="dialogScript" class="dialog-script"></span>
+        <button type="submit" class="close-dialog" aria-label="Close">✕</button>
+      </div>
+      <h3 id="dialogTerm"></h3>
+      <p id="dialogMeta" class="dialog-meta"></p>
+      <p id="dialogZh" class="dialog-body-zh"></p>
+      <p id="dialogEn" class="dialog-body-en"></p>
+      <blockquote id="dialogVignette" class="dialog-vignette"></blockquote>
+      <div class="dialog-footer">
+        <button type="button" id="sendToStudioBtn" class="action-btn accent">抄入素笺工坊 · Copy to Studio</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>

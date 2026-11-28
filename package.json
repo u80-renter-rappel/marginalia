@@ -1,0 +1,20 @@
+{
+  "name": "marginalia-shiori",
+  "version": "1.0.0",
+  "description": "页边拾遗 · Marginalia — An interactive digital humanities anthology, untranslatable lexicon & letterpress stationery studio.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "bookmark": "node src/cli.mjs"
+  },
+  "keywords": [
+    "humanities",
+    "digital-humanities",
+    "literature",
+    "typography",
+    "book-arts",
+    "marginalia"
+  ],
+  "author": "Shiori (栞)",
+  "license": "MIT"
+}
